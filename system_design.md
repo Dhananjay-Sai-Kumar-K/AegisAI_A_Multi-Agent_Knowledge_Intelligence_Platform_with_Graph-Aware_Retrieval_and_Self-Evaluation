@@ -1,5 +1,4 @@
 # AegisAI System Design Document
-
 ## 1. Executive Summary
 
 **AegisAI** is an advanced Enterprise Multi-Agent Knowledge Intelligence Platform designed to retrieve, reason over, and verify information from disparate institutional data sources. Unlike traditional RAG (Retrieval-Augmented Generation) systems that rely solely on vector similarity, AegisAI utilizes a graph-aware multi-agent architecture to perform deep relational reasoning and self-evaluation, ensuring high fidelity and reduced hallucinations in generated responses.

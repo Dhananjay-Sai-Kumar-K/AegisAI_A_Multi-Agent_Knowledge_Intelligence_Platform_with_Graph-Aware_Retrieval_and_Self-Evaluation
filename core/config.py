@@ -15,8 +15,10 @@ class Settings(BaseSettings):
     
     # LLM Settings (Placeholder)
     OPENAI_API_KEY: Optional[str] = None
+    USE_LOCAL_LLM: bool = False
     
     class Config:
         env_file = ".env"
+        extra = "ignore"
 
 settings = Settings()

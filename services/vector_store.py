@@ -1,8 +1,9 @@
 import chromadb
-from llama_index.core import VectorStoreIndex, SimpleDirectoryReader, StorageContext
+from llama_index.core import VectorStoreIndex, SimpleDirectoryReader, StorageContext, Settings
 from llama_index.vector_stores.chroma import ChromaVectorStore
 from llama_index.core import Document
 from core.config import settings
+from services.llm_service import llm_service
 import os
 
 class VectorService:

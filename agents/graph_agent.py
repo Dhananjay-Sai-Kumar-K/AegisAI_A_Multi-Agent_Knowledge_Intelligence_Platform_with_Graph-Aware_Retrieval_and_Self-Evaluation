@@ -21,5 +21,14 @@ class GraphAgent(BaseAgent):
         return self.create_response(message, {"error": "Unsupported message type"}, MessageType.ERROR)
 
     async def execute_task(self, task: AgentTask) -> Any:
-        # Implement complex graph reasoning task here
-        pass
+        query = task.description.lower()
+        # Find nodes that match query keywords
+        matching_nodes = [node for node in graph_service.graph.nodes if node.lower() in query or any(kw in node.lower() for kw in query.split())]
+        
+        insights = []
+        for node in matching_nodes:
+            neighbors = graph_service.get_neighbors(node)
+            for neighbor, data in neighbors:
+                insights.append(f"{node} --[{data.get('relation', 'related_to')}]--> {neighbor}")
+        
+        return "\n".join(insights) if insights else "No direct graph relationships found for this query."

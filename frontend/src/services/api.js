@@ -9,12 +9,12 @@ const api = axios.create({
     },
 });
 
-export const sendQuery = async (query) => {
+export const sendQuery = async (query, searchEnabled = false) => {
     try {
         const response = await api.post('/query', {
             query: query,
-            context_types: ['docs', 'graph'], // Default to both
-            constraints: {}
+            context_types: searchEnabled ? ['docs', 'graph', 'search'] : ['docs', 'graph'],
+            constraints: { search_enabled: searchEnabled }
         });
         return response.data;
     } catch (error) {
@@ -22,5 +22,15 @@ export const sendQuery = async (query) => {
         throw error;
     }
 };
+
+export const fetchGraph = async () => {
+    try {
+        const response = await api.get('/graph');
+        return response.data;
+    } catch (error) {
+        console.error('Fetch Graph Error:', error);
+        throw error;
+    }
+}
 
 export default api;

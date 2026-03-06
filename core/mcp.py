@@ -6,6 +6,7 @@ class ContextType(str, Enum):
     DOCUMENTS = "docs"
     GRAPH = "graph"
     MEMORY = "memory"
+    SEARCH = "search"
 
 class MCPRequest(BaseModel):
     query: str

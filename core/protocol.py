@@ -10,6 +10,7 @@ class AgentRole(str, Enum):
     GRAPH = "graph"
     PLANNER = "planner"
     VERIFIER = "verifier"
+    SEARCH = "search"
 
 class MessageType(str, Enum):
     TASK_ASSIGNMENT = "task_assignment"
