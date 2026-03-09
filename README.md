@@ -98,16 +98,6 @@ graph TD
     uvicorn api.main:app --reload
     ```
 
-## 📈 Roadmap
-
-- [ ] **Phase 1**: Core Infrastructure (FastAPI, Vector Store, Basic RAG)
-- [ ] **Phase 2**: Multi-Agent System (A2A Protocol, Specialized Agents)
-- [ ] **Phase 3**: GraphRAG & Reasoning Engine
-- [ ] **Phase 4**: Evaluation Pipeline & Optimization
-- [ ] **Phase 5**: Frontend & Production Deployment
-
----
-
 ## 🤝 Contributing
 
 Contributions are welcome! Please read `CONTRIBUTING.md` for details on our code of conduct and the process for submitting pull requests.
